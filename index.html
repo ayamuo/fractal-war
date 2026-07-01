@@ -272,7 +272,7 @@
       <div class="stat"><span>ステージ</span><b id="sStageInfo" style="color:var(--player)">-</b></div>
       <div class="stat"><span>残機</span><b id="sLives" style="color:var(--player)">◆◆◆</b></div>
       <div class="stat"><span>ターン</span><b id="sTurn">1</b></div>
-      <div class="stat"><span>主人公機 HP</span><b id="sHp">100 / 100</b></div>
+      <div class="stat"><span>主人公機 耐久</span><b id="sHp" style="letter-spacing:2px">●●●</b></div>
 
       <div class="stat"><span>機体強化</span><b id="sPow" style="color:var(--ok)">Lv1</b></div>
       <div class="stat"><span>友軍</span><b id="sAlly" style="color:#7d9bff">0</b></div>
@@ -297,7 +297,7 @@
   <!-- ===== COMBAT ===== -->
   <div id="combat">
     <div id="chud">
-      <span>HP <b id="cHpNum">100</b>/<b id="cHpMax">100</b> <span class="bar"><i id="cHp" style="width:100%;background:var(--ok)"></i></span></span>
+      <span>耐久 <b id="cHpPips" style="letter-spacing:3px;font-size:15px"></b></span>
       <span>残 <b id="cTimeNum" style="color:var(--player)">30</b>s <span class="bar"><i id="cTime" style="width:100%;background:var(--player)"></i></span></span>
       <span>機体 <b id="cPow" style="color:var(--ok)">Lv1</b>
         <span class="bar" style="width:54px"><i id="cPowBar" style="width:0%;background:var(--ok)"></i></span></span>
@@ -1121,6 +1121,336 @@ const STAGES=[
       {y:3,x:5,t:'forest'},{y:4,x:5,t:'forest'}
     ],
     enemyAI:'aggressive' },
+
+  // ===== 第4幕「真実の影」Stage 31-40 =====
+
+  // Stage 31：数の暴力（殲滅）
+  { id:31, name:'数の暴力', objective:'annihilate', objectiveText:'全敵機を殲滅せよ！',
+    briefing:'Act.4 開幕。作戦区域に新型複合部隊が展開し始めた。シールド機・支援機が前線の敵を補強している。\n確実に各個撃破せよ。',
+    hint:'支援機が後方から味方を回復する。優先的に狙え。シールド機は背後から攻めると弱い。',
+    heroStart:{x:1,y:4}, startLives:3,
+    allies:[{x:0,y:3,tier:2,hp:50,maxHp:50},{x:0,y:5,tier:2,hp:50,maxHp:50}],
+    facilities:[{type:'mothership',x:0,y:4,hp:200,maxHp:200}],
+    enemies:[
+      {x:8,y:1,type:'fighter'},{x:9,y:0,type:'fighter'},
+      {x:8,y:5,type:'heavy'},{x:10,y:2,type:'heavy'},
+      {x:7,y:3,type:'shielder'},{x:9,y:6,type:'bomber'},
+      {x:11,y:4,type:'support'}
+    ],
+    boss:null,
+    productionZones:[{x:11,y:7,interval:3}],
+    terrain:[{y:1,x:4,t:'high'},{y:2,x:5,t:'high'},{y:5,x:4,t:'forest'},{y:6,x:5,t:'forest'},{y:3,x:7,t:'lava'}],
+    enemyAI:'aggressive' },
+
+  // Stage 32：情報施設（制圧・単独潜入）
+  { id:32, name:'情報施設', objective:'capture', objectiveText:'敵の情報施設を制圧せよ！',
+    briefing:'目標地点に敵の情報処理拠点が存在する。単独で潜入し、制圧せよ。友軍のサポートは期待できない。',
+    hint:'目標は右奥。敵は狙撃機と強襲機が多い。遮蔽物を使いながら接近せよ。',
+    heroStart:{x:1,y:3}, startLives:3,
+    allies:[],
+    facilities:[],
+    captureObjective:{x:10,y:4,name:'情報処理拠点'},
+    enemies:[
+      {x:5,y:1,type:'raider'},{x:6,y:2,type:'sniper'},
+      {x:7,y:4,type:'sniper'},{x:8,y:3,type:'fighter'},
+      {x:9,y:2,type:'raider'},{x:10,y:5,type:'fighter'}
+    ],
+    boss:null, productionZones:[],
+    terrain:[{y:0,x:4,t:'high'},{y:1,x:5,t:'high'},{y:4,x:6,t:'forest'},{y:3,x:7,t:'forest'},{y:5,x:9,t:'base'}],
+    enemyAI:'balanced' },
+
+  // Stage 33：裂ける意識（ボス：splitcore）
+  { id:33, name:'裂ける意識', objective:'boss', objectiveText:'分裂コアと随伴機を撃破せよ！',
+    briefing:'異常な生態を持つ分裂型コアが再び観測された。今回は遊撃機・誘導弾型との連携が確認されている。\n前回より規模が大きい。',
+    hint:'分裂後の小型コアは素早い。高速で増殖する前に主力を削れ。随伴の遊撃機が視界を妨げてくる。',
+    heroStart:{x:1,y:4}, startLives:3,
+    allies:[{x:0,y:3,tier:3,hp:65,maxHp:65},{x:0,y:5,tier:2,hp:50,maxHp:50}],
+    facilities:[],
+    enemies:[
+      {x:6,y:1,type:'gunner'},{x:6,y:6,type:'homer'},
+      {x:7,y:3,type:'fighter'},{x:9,y:4,type:'splitcore'}
+    ],
+    boss:{x:9,y:4,bossType:'splitcore'},
+    productionZones:[],
+    terrain:[{y:2,x:5,t:'high'},{y:5,x:5,t:'high'},{y:0,x:8,t:'lava'},{y:7,x:8,t:'lava'}],
+    enemyAI:'balanced' },
+
+  // Stage 34：母艦・最終防衛（防衛）
+  { id:34, name:'最終防衛陣', objective:'defend', objectiveText:'母艦を守り抜け！',
+    briefing:'重装甲部隊と自爆機が同時に母艦へ向けて進撃中。友軍の一部は既に戦線に展開している。\n何としても母艦を守れ。',
+    hint:'爆撃機が自爆を仕掛けてくる。母艦に近づかせないことが最優先。重装甲は友軍に任せ、自機は機動力を活かせ。',
+    heroStart:{x:3,y:4}, startLives:3,
+    allies:[{x:2,y:2,tier:2,hp:50,maxHp:50},{x:2,y:6,tier:2,hp:50,maxHp:50},{x:1,y:4,tier:3,hp:65,maxHp:65}],
+    facilities:[{type:'mothership',x:0,y:4,hp:250,maxHp:250}],
+    enemies:[
+      {x:8,y:0,type:'heavy'},{x:9,y:1,type:'heavy'},{x:10,y:2,type:'heavy'},
+      {x:8,y:6,type:'bomber'},{x:9,y:5,type:'bomber'},
+      {x:10,y:4,type:'fighter'},{x:11,y:3,type:'raider'}
+    ],
+    boss:null, productionZones:[{x:11,y:4,interval:3}],
+    terrain:[{y:2,x:4,t:'high'},{y:3,x:5,t:'high'},{y:5,x:4,t:'lava'},{y:6,x:5,t:'lava'}],
+    enemyAI:'aggressive' },
+
+  // Stage 35：至急輸送（護送）
+  { id:35, name:'至急輸送', objective:'escort', objectiveText:'輸送艦を目的地まで護衛せよ！',
+    briefing:'重要な機材を積んだ輸送艦が発進した。これを目的地まで安全に届けろ。強襲機と狙撃機が待ち受けている。',
+    hint:'輸送艦は自動で移動するが攻撃されると大きく損耗する。迎撃を最優先に動け。',
+    heroStart:{x:1,y:4}, startLives:3,
+    allies:[{x:0,y:3,tier:2,hp:50,maxHp:50},{x:0,y:5,tier:2,hp:50,maxHp:50}],
+    facilities:[{type:'convoy',x:1,y:4,hp:120,maxHp:120,dest:{x:11,y:4}}],
+    enemies:[
+      {x:5,y:1,type:'raider'},{x:6,y:0,type:'raider'},
+      {x:6,y:6,type:'raider'},{x:8,y:3,type:'sniper'},
+      {x:8,y:5,type:'sniper'},{x:10,y:4,type:'fighter'}
+    ],
+    boss:null, productionZones:[],
+    terrain:[{y:2,x:5,t:'forest'},{y:5,x:5,t:'forest'},{y:3,x:8,t:'high'},{y:4,x:9,t:'high'}],
+    enemyAI:'aggressive' },
+
+  // Stage 36：絶対包囲（撃退・生還 6ターン）
+  { id:36, name:'絶対包囲', objective:'survive', objectiveText:'6ターン生き延びろ！',
+    briefing:'全方位から包囲された。友軍は分断され連絡が取れない。指定ターンだけ耐え抜けば脱出できる。\n今は戦うより生き延びることを最優先に。',
+    hint:'6ターン生き延びれば作戦完了。無理に攻撃せず、移動で敵を引き離せ。',
+    heroStart:{x:5,y:4}, startLives:3, surviveTurns:6,
+    allies:[],
+    facilities:[],
+    enemies:[
+      {x:1,y:1,type:'fighter'},{x:2,y:0,type:'raider'},
+      {x:1,y:7,type:'fighter'},{x:2,y:6,type:'raider'},
+      {x:9,y:1,type:'shielder'},{x:10,y:0,type:'shielder'},
+      {x:9,y:6,type:'gunner'},{x:11,y:4,type:'support'}
+    ],
+    boss:null, productionZones:[],
+    terrain:[{y:3,x:4,t:'forest'},{y:4,x:4,t:'forest'},{y:4,x:6,t:'forest'},{y:5,x:5,t:'high'}],
+    enemyAI:'aggressive' },
+
+  // Stage 37：挟撃（殲滅）
+  { id:37, name:'挟撃', objective:'annihilate', objectiveText:'前後の敵部隊を殲滅せよ！',
+    briefing:'前線と後方、双方向から新たな敵部隊が展開した。自機が挟み撃ちに遭う前に、どちらかを各個に撃破せよ。',
+    hint:'まず戦力の弱い方を優先して各個撃破。友軍を生産拠点の防衛に使え。',
+    heroStart:{x:5,y:4}, startLives:3,
+    allies:[{x:4,y:3,tier:2,hp:50,maxHp:50},{x:4,y:5,tier:3,hp:65,maxHp:65}],
+    facilities:[{type:'base',x:0,y:4,hp:150,maxHp:150}],
+    enemies:[
+      {x:1,y:2,type:'sniper'},{x:1,y:5,type:'sniper'},
+      {x:2,y:4,type:'fighter'},{x:9,y:2,type:'heavy'},
+      {x:9,y:5,type:'heavy'},{x:10,y:3,type:'gunner'},
+      {x:11,y:4,type:'homer'}
+    ],
+    boss:null,
+    productionZones:[{x:11,y:7,interval:3},{x:11,y:0,interval:4}],
+    terrain:[{y:1,x:5,t:'high'},{y:6,x:5,t:'high'},{y:4,x:3,t:'forest'},{y:3,x:7,t:'lava'}],
+    enemyAI:'balanced' },
+
+  // Stage 38：禁域（制圧・深層潜入）
+  { id:38, name:'禁域', objective:'capture', objectiveText:'奥の禁域施設を制圧せよ！',
+    briefing:'敵が最も固く守る区域の奥に目標がある。シールド機と狙撃機の二重防衛を突破せよ。\n友軍の助けは借りられない。',
+    hint:'シールド機は背後から攻めるか、友軍がいれば陽動を使え。狙撃機は移動で射線を外せ。\n目標はマップ右端の中央。',
+    heroStart:{x:0,y:4}, startLives:3,
+    allies:[],
+    facilities:[],
+    captureObjective:{x:11,y:3,name:'禁域コアルーム'},
+    enemies:[
+      {x:4,y:2,type:'shielder'},{x:4,y:5,type:'shielder'},
+      {x:6,y:1,type:'sniper'},{x:6,y:6,type:'sniper'},
+      {x:8,y:3,type:'shielder'},{x:9,y:4,type:'support'},
+      {x:10,y:2,type:'sniper'}
+    ],
+    boss:null, productionZones:[],
+    terrain:[{y:0,x:5,t:'base'},{y:7,x:5,t:'base'},{y:3,x:7,t:'high'},{y:4,x:8,t:'high'},{y:2,x:10,t:'base'}],
+    enemyAI:'balanced' },
+
+  // Stage 39：二正面作戦（防衛＋ボス：機械蛇）
+  { id:39, name:'二正面作戦', objective:'defend', objectiveText:'母艦を守りながら蛇型コアを撃破せよ！',
+    briefing:'母艦を狙う敵部隊と、大型蛇型コアが同時に接近中。戦力を分散させず両方を処理しなければならない。',
+    hint:'まず母艦に迫る小型機を友軍と連携して処理し、その後ボスを集中攻撃せよ。ボスは弱点を狙え。',
+    heroStart:{x:2,y:4}, startLives:3,
+    allies:[{x:1,y:3,tier:3,hp:65,maxHp:65},{x:1,y:5,tier:2,hp:50,maxHp:50}],
+    facilities:[{type:'mothership',x:0,y:4,hp:200,maxHp:200}],
+    enemies:[
+      {x:7,y:2,type:'fighter'},{x:8,y:1,type:'bomber'},
+      {x:7,y:5,type:'fighter'}
+    ],
+    boss:{x:10,y:4,bossType:'worm'},
+    productionZones:[],
+    terrain:[{y:1,x:4,t:'forest'},{y:6,x:4,t:'forest'},{y:3,x:6,t:'high'},{y:5,x:6,t:'high'}],
+    enemyAI:'aggressive' },
+
+  // Stage 40：連合の核心（第4幕finale・ボス×2：beamcross + basecore）
+  { id:40, name:'連合の核心', objective:'boss', objectiveText:'回転ビームコアと侵略拠点を同時に撃破せよ！',
+    briefing:'敵の連合艦隊の中枢に迫った。二種のコア構造体が連携して防衛している。第4幕の最終突破口だ。',
+    hint:'2体のボスが同時に攻撃してくる。まず侵略拠点のビームを警戒しながら、回転ビームの隙を突け。\n友軍を生かして攻撃ルートを分散させよ。',
+    heroStart:{x:1,y:4}, startLives:3,
+    allies:[{x:0,y:3,tier:3,hp:65,maxHp:65},{x:0,y:5,tier:3,hp:65,maxHp:65}],
+    facilities:[],
+    enemies:[{x:5,y:1,type:'support'},{x:5,y:6,type:'shielder'}],
+    boss:[{x:9,y:2,bossType:'beamcross'},{x:9,y:5,bossType:'basecore'}],
+    productionZones:[],
+    terrain:[{y:2,x:5,t:'high'},{y:5,x:5,t:'high'},{y:3,x:7,t:'forest'},{y:4,x:8,t:'forest'}],
+    enemyAI:'aggressive' },
+
+  // ===== 第5幕「終幕」Stage 41-50 =====
+
+  // Stage 41：全軍集結（殲滅・全敵種混成）
+  { id:41, name:'全軍集結', objective:'annihilate', objectiveText:'混成部隊を殲滅せよ！',
+    briefing:'敵の全戦力が一気に動いた。第5幕の幕開けだ。あらゆる敵機が混在している。\n全て撃墜せよ。',
+    hint:'支援機・シールド機・自爆機がそれぞれ異なる役割で動く。優先順位を持って各個撃破せよ。',
+    heroStart:{x:1,y:4}, startLives:3,
+    allies:[{x:0,y:3,tier:3,hp:65,maxHp:65},{x:0,y:5,tier:2,hp:50,maxHp:50},{x:1,y:6,tier:2,hp:50,maxHp:50}],
+    facilities:[{type:'mothership',x:0,y:4,hp:200,maxHp:200}],
+    enemies:[
+      {x:7,y:0,type:'fighter'},{x:8,y:1,type:'heavy'},
+      {x:7,y:7,type:'raider'},{x:8,y:6,type:'shielder'},
+      {x:9,y:2,type:'sniper'},{x:9,y:5,type:'bomber'},
+      {x:10,y:3,type:'gunner'},{x:10,y:5,type:'homer'},
+      {x:11,y:4,type:'support'}
+    ],
+    boss:null,
+    productionZones:[{x:11,y:0,interval:3},{x:11,y:7,interval:3}],
+    terrain:[{y:1,x:5,t:'high'},{y:3,x:6,t:'high'},{y:5,x:6,t:'lava'},{y:7,x:5,t:'lava'},{y:4,x:4,t:'forest'}],
+    enemyAI:'aggressive' },
+
+  // Stage 42：最終施設（制圧）
+  { id:42, name:'最終施設', objective:'capture', objectiveText:'敵の中核施設を制圧せよ！',
+    briefing:'敵指揮系統の核心となる施設が特定された。ここを制圧すれば戦局が大きく動く。\n重防衛を突破して突入せよ。',
+    hint:'シールド機が3体で目標を守っている。側面から挟み込むか、友軍で陽動して隙を作れ。',
+    heroStart:{x:0,y:4}, startLives:3,
+    allies:[{x:0,y:2,tier:3,hp:65,maxHp:65},{x:0,y:6,tier:3,hp:65,maxHp:65}],
+    facilities:[],
+    captureObjective:{x:11,y:4,name:'敵指令コアルーム'},
+    enemies:[
+      {x:5,y:2,type:'shielder'},{x:5,y:5,type:'shielder'},
+      {x:7,y:1,type:'sniper'},{x:7,y:6,type:'sniper'},
+      {x:8,y:3,type:'shielder'},{x:9,y:4,type:'heavy'},
+      {x:10,y:4,type:'support'},{x:11,y:3,type:'sniper'}
+    ],
+    boss:null, productionZones:[],
+    terrain:[{y:1,x:4,t:'base'},{y:6,x:4,t:'base'},{y:3,x:7,t:'high'},{y:5,x:7,t:'high'},{y:4,x:10,t:'base'}],
+    enemyAI:'balanced' },
+
+  // Stage 43：決死の守備（防衛・複合施設）
+  { id:43, name:'決死の守備', objective:'defend', objectiveText:'母艦と基地を両方守り抜け！',
+    briefing:'母艦と前線基地の両方が同時に攻撃目標となった。戦力が分散する中での最大難関の防衛戦だ。\n必ず両方を守れ。',
+    hint:'敵は母艦と基地の両方を狙う。友軍を要所に配置して分散防衛。爆撃機を最優先で迎撃せよ。',
+    heroStart:{x:3,y:4}, startLives:3,
+    allies:[{x:1,y:2,tier:3,hp:65,maxHp:65},{x:1,y:6,tier:3,hp:65,maxHp:65},{x:3,y:4,tier:2,hp:50,maxHp:50}],
+    facilities:[{type:'mothership',x:0,y:4,hp:200,maxHp:200},{type:'base',x:2,y:1,hp:150,maxHp:150}],
+    enemies:[
+      {x:7,y:0,type:'fighter'},{x:8,y:1,type:'heavy'},{x:8,y:3,type:'raider'},
+      {x:7,y:7,type:'bomber'},{x:8,y:6,type:'heavy'},{x:9,y:4,type:'fighter'},
+      {x:10,y:2,type:'raider'},{x:10,y:5,type:'bomber'},{x:11,y:4,type:'shielder'}
+    ],
+    boss:null,
+    productionZones:[{x:11,y:0,interval:3},{x:11,y:7,interval:4}],
+    terrain:[{y:2,x:4,t:'forest'},{y:5,x:4,t:'forest'},{y:4,x:6,t:'high'},{y:1,x:7,t:'lava'}],
+    enemyAI:'aggressive' },
+
+  // Stage 44：最後の撤退（護送）
+  { id:44, name:'最後の撤退', objective:'escort', objectiveText:'輸送艦を右端まで護衛せよ！',
+    briefing:'撤退する友軍を乗せた輸送艦が発進した。あらゆる妨害を排除して目的地まで届けろ。\n輸送艦の損耗は許されない。',
+    hint:'誘導弾型と強襲型が艦を狙ってくる。自機は前方に出て脅威を早期に排除せよ。友軍は側面を守れ。',
+    heroStart:{x:1,y:3}, startLives:3,
+    allies:[{x:0,y:2,tier:3,hp:65,maxHp:65},{x:0,y:5,tier:3,hp:65,maxHp:65}],
+    facilities:[{type:'convoy',x:1,y:4,hp:130,maxHp:130,dest:{x:11,y:4}}],
+    enemies:[
+      {x:5,y:0,type:'raider'},{x:6,y:1,type:'homer'},
+      {x:6,y:6,type:'raider'},{x:7,y:5,type:'homer'},
+      {x:8,y:3,type:'sniper'},{x:9,y:4,type:'fighter'},
+      {x:10,y:2,type:'raider'},{x:11,y:4,type:'heavy'}
+    ],
+    boss:null,
+    productionZones:[{x:11,y:7,interval:3}],
+    terrain:[{y:2,x:5,t:'forest'},{y:5,x:5,t:'forest'},{y:3,x:8,t:'high'},{y:4,x:9,t:'high'},{y:1,x:10,t:'lava'}],
+    enemyAI:'aggressive' },
+
+  // Stage 45：最終包囲陣（撃退・生還 7ターン）
+  { id:45, name:'最終包囲陣', objective:'survive', objectiveText:'7ターン生き延びろ！',
+    briefing:'完全包囲された。逃げ場はない。だが7ターンさえ持ちこたえれば増援が到着する。\n絶対に諦めるな。',
+    hint:'7ターン生き延びれば作戦完了。敵は多いが機動性を活かして逃げ続けろ。',
+    heroStart:{x:5,y:4}, startLives:3, surviveTurns:7,
+    allies:[{x:4,y:3,tier:2,hp:50,maxHp:50},{x:6,y:5,tier:2,hp:50,maxHp:50}],
+    facilities:[],
+    enemies:[
+      {x:1,y:0,type:'fighter'},{x:2,y:1,type:'raider'},{x:3,y:0,type:'shielder'},
+      {x:1,y:7,type:'heavy'},{x:2,y:6,type:'fighter'},{x:3,y:7,type:'bomber'},
+      {x:9,y:0,type:'raider'},{x:10,y:1,type:'heavy'},
+      {x:9,y:7,type:'shielder'},{x:10,y:6,type:'support'},{x:11,y:4,type:'gunner'}
+    ],
+    boss:null, productionZones:[],
+    terrain:[{y:3,x:4,t:'forest'},{y:4,x:5,t:'forest'},{y:5,x:6,t:'forest'},{y:2,x:7,t:'high'},{y:6,x:3,t:'high'}],
+    enemyAI:'aggressive' },
+
+  // Stage 46：最後の番人（ボス：shieldcore）
+  { id:46, name:'最後の番人', objective:'boss', objectiveText:'シールドコアを撃破せよ！',
+    briefing:'ラスボスへの道を阻む最後の番人、シールドコアが出現した。護衛のシールド機と共に待ち受けている。\n突破せよ。',
+    hint:'まず周囲のシールド機を排除してボスへの接近ルートを確保せよ。コアの盾は時間で再生する。速攻が重要。',
+    heroStart:{x:1,y:4}, startLives:3,
+    allies:[{x:0,y:3,tier:3,hp:65,maxHp:65},{x:0,y:5,tier:3,hp:65,maxHp:65}],
+    facilities:[],
+    enemies:[
+      {x:5,y:2,type:'shielder'},{x:5,y:5,type:'shielder'},
+      {x:7,y:3,type:'support'},{x:7,y:5,type:'fighter'}
+    ],
+    boss:{x:10,y:4,bossType:'shieldcore'},
+    productionZones:[],
+    terrain:[{y:1,x:6,t:'high'},{y:6,x:6,t:'high'},{y:3,x:8,t:'forest'},{y:5,x:8,t:'forest'}],
+    enemyAI:'balanced' },
+
+  // Stage 47：二重脅威（ボス×2：protocore + splitcore）
+  { id:47, name:'二重脅威', objective:'boss', objectiveText:'二体のコアを同時に撃破せよ！',
+    briefing:'試作型コアと分裂コアが同時に戦場に現れた。それぞれ異なる危険性を持つ。\nどちらを先に倒すか、戦術的判断が求められる。',
+    hint:'試作型は射撃に特化。分裂型は近づくと増殖する。どちらか一体を集中攻撃して早期撃破せよ。',
+    heroStart:{x:1,y:4}, startLives:3,
+    allies:[{x:0,y:2,tier:3,hp:65,maxHp:65},{x:0,y:6,tier:3,hp:65,maxHp:65}],
+    facilities:[],
+    enemies:[{x:5,y:1,type:'gunner'},{x:5,y:6,type:'homer'}],
+    boss:[{x:8,y:2,bossType:'protocore'},{x:8,y:5,bossType:'splitcore'}],
+    productionZones:[],
+    terrain:[{y:3,x:5,t:'high'},{y:4,x:6,t:'high'},{y:2,x:9,t:'lava'},{y:5,x:9,t:'lava'}],
+    enemyAI:'balanced' },
+
+  // Stage 48：本隊上陸（殲滅・最大規模）
+  { id:48, name:'本隊上陸', objective:'annihilate', objectiveText:'敵の本隊を完全に殲滅せよ！',
+    briefing:'ついに敵の本隊が上陸した。これまでの全てが前哨戦だった。\n全力を尽くし、ここを突破せよ。',
+    hint:'生産拠点が2か所ある。放置すると無限に沸く。早期に制圧するか、優先的に潰せ。',
+    heroStart:{x:1,y:4}, startLives:3,
+    allies:[{x:0,y:2,tier:3,hp:65,maxHp:65},{x:0,y:6,tier:3,hp:65,maxHp:65},{x:1,y:4,tier:2,hp:50,maxHp:50}],
+    facilities:[{type:'mothership',x:0,y:4,hp:200,maxHp:200}],
+    enemies:[
+      {x:6,y:0,type:'fighter'},{x:7,y:1,type:'heavy'},{x:6,y:7,type:'raider'},
+      {x:7,y:6,type:'shielder'},{x:8,y:2,type:'sniper'},{x:8,y:5,type:'gunner'},
+      {x:9,y:3,type:'bomber'},{x:9,y:4,type:'homer'},{x:10,y:4,type:'support'}
+    ],
+    boss:null,
+    productionZones:[{x:11,y:0,interval:2},{x:11,y:7,interval:2}],
+    terrain:[{y:0,x:5,t:'lava'},{y:7,x:5,t:'lava'},{y:3,x:6,t:'high'},{y:4,x:7,t:'forest'},{y:5,x:6,t:'high'}],
+    enemyAI:'aggressive' },
+
+  // Stage 49：最終防衛線（防衛＋ボス：beamcross）
+  { id:49, name:'最終防衛線', objective:'defend', objectiveText:'母艦を守りながら回転ビームコアを撃破せよ！',
+    briefing:'回転ビームコアが母艦を直接狙いながら接近中。防衛しながら同時に撃破する、最後の防衛線だ。\n絶対に突破させるな。',
+    hint:'ビームの回転パターンを覚えて隙を突け。友軍を母艦前面に配置して時間を稼ぎ、自機はボスを集中攻撃せよ。',
+    heroStart:{x:2,y:4}, startLives:3,
+    allies:[{x:1,y:2,tier:3,hp:65,maxHp:65},{x:1,y:6,tier:3,hp:65,maxHp:65},{x:2,y:4,tier:2,hp:50,maxHp:50}],
+    facilities:[{type:'mothership',x:0,y:4,hp:220,maxHp:220}],
+    enemies:[{x:6,y:2,type:'heavy'},{x:6,y:5,type:'support'},{x:7,y:4,type:'shielder'}],
+    boss:{x:10,y:4,bossType:'beamcross'},
+    productionZones:[{x:11,y:7,interval:4}],
+    terrain:[{y:2,x:4,t:'high'},{y:5,x:4,t:'high'},{y:3,x:7,t:'forest'},{y:5,x:7,t:'forest'},{y:1,x:9,t:'lava'}],
+    enemyAI:'aggressive' },
+
+  // Stage 50：フラクタル原初体（ラスボス）
+  { id:50, name:'フラクタル原初体', objective:'boss', objectiveText:'フラクタル原初体を撃破せよ！',
+    briefing:'これが終着点だ。全ての敵の根源、「フラクタル原初体」が姿を現した。\n3つのフェーズを持ち、撃破するほど狂暴化する。全力で立ち向かえ。\n\n―――この戦いに負けることは許されない。',
+    hint:'Phase1→4本腕回転ビーム。Phase2（HP67%以下）→6本腕+雑魚発進。Phase3（HP33%以下）→8本腕+螺旋弾+移動。\nビームの隙間を縫って攻撃せよ。ノヴァ爆発に注意。',
+    heroStart:{x:1,y:4}, startLives:3,
+    allies:[{x:0,y:2,tier:3,hp:65,maxHp:65},{x:0,y:6,tier:3,hp:65,maxHp:65},{x:1,y:4,tier:3,hp:65,maxHp:65}],
+    facilities:[{type:'mothership',x:0,y:4,hp:250,maxHp:250}],
+    enemies:[{x:6,y:3,type:'fighter'},{x:6,y:4,type:'support'}],
+    boss:{x:10,y:4,bossType:'origcore'},
+    productionZones:[],
+    terrain:[{y:2,x:5,t:'high'},{y:5,x:5,t:'high'},{y:0,x:8,t:'lava'},{y:7,x:8,t:'lava'},{y:4,x:7,t:'forest'}],
+    enemyAI:'aggressive' },
 ];
 
 let currentStage=0, lives=3;
@@ -1128,7 +1458,7 @@ let turn=1, totalScore=0;
 // ===== 永続ゲーム状態（インターミッションで管理）=====
 let funds=0, stageClearCount=0, bossesDefeated=0;
 const UPGRADE_DEFS={
-  heroHp:      {cat:'hero',label:'装甲補強',         maxLv:5,costs:[150,450,1400,4200,12000],unlockBoss:0,unlockStage:0,effect:lv=>lv?`+${lv*25} HP`:'未強化'},
+  heroHp:      {cat:'hero',label:'装甲補強',         maxLv:3,costs:[500,2000,8000],unlockBoss:0,unlockStage:0,effect:lv=>lv?`+${lv} 耐久`:'未強化'},
   heroDmg:     {cat:'hero',label:'兵装強化',         maxLv:5,costs:[200,700,2200,7000,20000],unlockBoss:0,unlockStage:0,effect:lv=>lv?`+${lv*20}%`:'未強化'},
   heroFireRate:{cat:'hero',label:'射撃システム',      maxLv:5,costs:[200,700,2200,7000,20000],unlockBoss:0,unlockStage:0,effect:lv=>lv?`-${lv*8}ms`:'未強化'},
   pickupRange: {cat:'hero',label:'エネルギー回収域',  maxLv:1,costs:[600],unlockBoss:0,unlockStage:0,effect:lv=>lv?'+40px':'未強化'},
@@ -1140,7 +1470,7 @@ const UPGRADE_DEFS={
 };
 let permaUpgrades={heroHp:0,heroDmg:0,heroFireRate:0,pickupRange:0,optionParts:0,mapMobility:0,allyLevel:0,mothershipHp:0,baseHp:0};
 let heroInitPos={x:1,y:2};
-let hero={x:1,y:2,hp:100,maxHp:100,moved:false,power:1,powProg:0};
+let hero={x:1,y:2,hitCount:0,maxHits:3,moved:false,power:1,powProg:0};
 let enemies=[];
 let allies=[];
 let facilities=[];    // 母艦・基地：{type,x,y,hp,maxHp}
@@ -1191,13 +1521,15 @@ function getMoveCells(unit){
 function initBoard(stage){
   heroInitPos={x:stage.heroStart.x, y:stage.heroStart.y};
   lives=stage.startLives||3;
-  hero={x:heroInitPos.x,y:heroInitPos.y,hp:100,maxHp:100,moved:false,power:1,powProg:0};
+  const _maxHits=3+(permaUpgrades.heroHp||0);
+  hero={x:heroInitPos.x,y:heroInitPos.y,hitCount:0,maxHits:_maxHits,moved:false,power:1,powProg:0};
   heroDead=false; sel=null; engageSet.clear(); turn=1;
   turnBusy=false; $('btnEnd').disabled=false; // 新ステージ開始時の安全装置（ロック残留防止）
   gpCursor={x:heroInitPos.x,y:heroInitPos.y}; // ゲームパッドカーソルを自機初期位置にリセット
   surviveGoal=stage.surviveTurns||0;
   enemies=stage.enemies.map(e=>({...e,hp:ENEMY_MAPHP}));
-  if(stage.boss) enemies.push({x:stage.boss.x,y:stage.boss.y,hp:999,boss:true,bossType:stage.boss.bossType,segState:null});
+  const _bossArr=!stage.boss?[]:Array.isArray(stage.boss)?stage.boss:[stage.boss];
+  _bossArr.forEach(b=>enemies.push({x:b.x,y:b.y,hp:999,boss:true,bossType:b.bossType,segState:null}));
   allies=stage.allies.map(a=>({...a,moved:false}));
   facilities=(stage.facilities||[]).map(f=>({...f}));
   productionZones=(stage.productionZones||[]).map(z=>({...z,countdown:z.interval}));
@@ -1352,7 +1684,8 @@ function renderGrid(){
       const d=document.createElement('div'); d.className='unit hero'+(sel==='hero'?' sel':'');
       d.textContent='◆';
       const hb=document.createElement('div'); hb.className='hpbar';
-      hb.innerHTML=`<i style="width:${hero.hp/hero.maxHp*100}%"></i>`; d.appendChild(hb);
+      const _rem=hero.maxHits-(hero.hitCount||0);
+      hb.innerHTML=`<i style="width:${_rem/hero.maxHits*100}%;background:${_rem<=1?'#ff5a78':_rem<=2?'#ffcf5a':'var(--ok)'}"></i>`; d.appendChild(hb);
       d.onclick=e=>{e.stopPropagation(); sel=(sel==='hero'?null:'hero'); if(sel!=='hero')clearEngage(); renderGrid();};
       c.appendChild(d); applyAnim(c,hero);
     }
@@ -1415,7 +1748,9 @@ function renderGrid(){
   $('sLives').textContent='◆'.repeat(Math.max(0,lives));
   $('sLives').style.color=lives<=1?'#ff5a78':lives<=2?'var(--warn)':'var(--player)';
   $('sTurn').textContent=turn;
-  $('sHp').textContent=`${hero.hp} / ${hero.maxHp}`;
+  const _hits=hero.maxHits-(hero.hitCount||0);
+  $('sHp').textContent='●'.repeat(Math.max(0,_hits))+'○'.repeat(Math.max(0,hero.maxHits-_hits));
+  $('sHp').style.color=_hits<=1?'#ff5a78':_hits<=2?'var(--warn)':'var(--ok)';
   $('sPow').textContent='Lv'+hero.power+(hero.power>=MAXPOW?' MAX':'');
   $('sAlly').textContent=allies.length;
   $('sEne').textContent=enemies.length;
@@ -1634,16 +1969,16 @@ function endTurn(){
     toast(`${fLabel}が攻撃を受けた！ ${dmg} ダメージ（HP ${f.hp}/${f.maxHp}）`);
     if(f.hp<=0){ facilityDestroyed=true; break; }
   }
-  // 放射線タイル滞在ダメージ（太陽フレアエリア）
+  // 放射線タイル滞在ダメージ（太陽フレアエリア：ダメージ回数制）
   if(!heroDead && terrain[hero.y]&&terrain[hero.y][hero.x]==='lava'){
-    const rdmg=10; hero.hp=Math.max(0,hero.hp-rdmg);
+    hero.hitCount=(hero.hitCount||0)+1;
     spawnMapBoom(hero.x,hero.y,'#ff7030');
-    toast(`太陽フレア放射線！ 自機に ${rdmg} ダメージ`); SFX.play('lava',0.4);
-    if(hero.hp<=0){
+    toast(`太陽フレア放射線！ 耐久 ${hero.maxHits-(hero.hitCount)} / ${hero.maxHits}`); SFX.play('lava',0.4);
+    if(hero.hitCount>=hero.maxHits){
       lives--;
       if(lives<=0){ heroDead=true; renderGrid(); return gameOver(false); }
       const rp=findRespawnPos();
-      hero.x=rp.x; hero.y=rp.y; hero.hp=hero.maxHp; hero.power=1; hero.powProg=0; hero.moved=false;
+      hero.x=rp.x; hero.y=rp.y; hero.hitCount=0; hero.power=1; hero.powProg=0; hero.moved=false;
       toast(`放射線で機体喪失！ 残機 ${lives}`);
     }
   }
@@ -1700,7 +2035,8 @@ const BOSS_TYPES={
   protocore:{ name:'試作型コア', build:(seg)=>makeProtoCore(seg) },
   shieldcore:{ name:'シールドコア', build:(seg)=>makeShieldCore(seg) },
   beamcross:{ name:'回転ビーム十字', build:(seg)=>makeBeamCross(seg) },
-  basecore:{ name:'侵略拠点', build:(seg)=>makeBaseCore(seg) }
+  basecore:{ name:'侵略拠点', build:(seg)=>makeBaseCore(seg) },
+  origcore:{ name:'フラクタル原初体', build:(seg)=>makeOrigCore(seg) }
 };
 // 蛇型ボス：複数コア＋弱点(2.5倍)＋武器(破壊で攻撃停止)。弱点が残る間コアは装甲。
 // 自機を中心に時計回りに旋回しながら攻撃。部位を壊すほど攻撃が激化（エンレイジ）。
@@ -2385,6 +2721,126 @@ function makeBaseCore(saved){
     getState:()=>({hp:core.hp,maxHp:core.maxHp,dead:core.dead}) };
 }
 
+// ラスボス「フラクタル原初体」：3フェーズ変遷する多腕回転ビーム＋ノヴァ＋螺旋弾。
+// フェーズ1→4本腕、フェーズ2→6本腕+発進雑魚、フェーズ3→8本腕+螺旋弾+移動
+function makeOrigCore(saved){
+  const R=44;
+  const core=saved?{hp:saved.hp,maxHp:saved.maxHp,dead:saved.dead}:{hp:320,maxHp:320,dead:false};
+  core.kind='core'; core.i=0; core.x=0; core.y=0; core.hitT=0;
+  let W=760,H=520,settleX=380,settleY=120,entryT=0;
+  let beamAng=0,novaT=4.0,minionT=7.0,spiralT=0,spiralAngle=0;
+  let moveT=3.0,targetX=380,targetY=120,_phase=1;
+  function getPhase(){ return core.hp>214?1:core.hp>107?2:3; }
+  function rotSpeed(){ return _phase===1?1.3:_phase===2?1.9:2.7; }
+  function novaCooldown(){ return _phase===1?5.0:_phase===2?3.4:2.2; }
+  function partR(){ return R; }
+  function init(_W,_H,pos){
+    W=_W; H=_H; settleX=W*0.5; settleY=H*0.22;
+    if(pos&&pos.enter){ core.x=pos.x; core.y=pos.y; entryT=1.3; }
+    else { core.x=settleX; core.y=settleY; entryT=0; }
+  }
+  function hit(b){
+    if(core.dead) return {hit:false};
+    if(Math.hypot(b.x-core.x,b.y-core.y)>R+b.r) return {hit:false};
+    core.hp-=b.dmg||1; core.hitT=0.18;
+    const killed=core.hp<=0;
+    if(killed) core.dead=true;
+    return {hit:true,part:core,killed,armored:false,weak:false};
+  }
+  function update(dt,t,env){
+    if(core.dead) return;
+    core.hitT=Math.max(0,core.hitT-dt);
+    if(entryT>0){
+      entryT-=dt;
+      const dx=settleX-core.x,dy=settleY-core.y,d=Math.hypot(dx,dy)||1;
+      core.x+=dx/d*200*dt; core.y+=dy/d*200*dt; return;
+    }
+    _phase=getPhase();
+    if(_phase===3){
+      moveT-=dt;
+      if(moveT<=0){ moveT=2.0+Math.random()*2.5; targetX=env.W*0.2+Math.random()*env.W*0.6; targetY=env.H*0.12+Math.random()*env.H*0.5; }
+      const dx=targetX-core.x,dy=targetY-core.y,d=Math.hypot(dx,dy)||1;
+      core.x+=dx/d*62*dt; core.y+=dy/d*62*dt;
+    }
+    beamAng+=dt*rotSpeed();
+    const bN=_phase===1?4:_phase===2?6:8;
+    for(let i=0;i<bN;i++){
+      const a=beamAng+i*(Math.PI*2/bN);
+      env.lineDamage(core.x,core.y,core.x+Math.cos(a)*900,core.y+Math.sin(a)*900,40);
+    }
+    novaT-=dt;
+    if(novaT<=0){
+      novaT=novaCooldown();
+      if(_phase===1){ env.nova(env.hero2.x,env.hero2.y,118,18); }
+      else{ const cnt=_phase===2?2:3; for(let i=0;i<cnt;i++) env.nova(env.W*0.1+Math.random()*env.W*0.8,env.H*0.1+Math.random()*env.H*0.7,105,18); }
+    }
+    if(_phase>=2){ minionT-=dt;
+      if(minionT<=0){ minionT=6.5; const a=Math.random()*Math.PI*2;
+        env.spawnMinion('chaser',core.x+Math.cos(a)*(R+22),core.y+Math.sin(a)*(R+22));
+        if(_phase===3) env.spawnMinion('chaser',core.x+Math.cos(a+Math.PI)*(R+22),core.y+Math.sin(a+Math.PI)*(R+22));
+      }
+    }
+    if(_phase===3){ spiralT-=dt;
+      if(spiralT<=0){ spiralT=0.11; spiralAngle+=0.35;
+        env.addEbul({x:core.x,y:core.y,vx:Math.cos(spiralAngle)*175,vy:Math.sin(spiralAngle)*175,r:5,dmg:5});
+        env.addEbul({x:core.x,y:core.y,vx:Math.cos(spiralAngle+Math.PI)*175,vy:Math.sin(spiralAngle+Math.PI)*175,r:5,dmg:5});
+      }
+    }
+  }
+  function draw(ctx){
+    if(core.dead) return;
+    _phase=getPhase();
+    const gC=_phase===1?'#a050ff':_phase===2?'#ff6030':'#ff2020';
+    const bN=_phase===1?4:_phase===2?6:8;
+    ctx.save();
+    // 回転ビーム視覚
+    for(let i=0;i<bN;i++){
+      const a=beamAng+i*(Math.PI*2/bN);
+      ctx.globalAlpha=0.5; ctx.strokeStyle=gC; ctx.lineWidth=2.5;
+      ctx.beginPath(); ctx.moveTo(core.x,core.y); ctx.lineTo(core.x+Math.cos(a)*820,core.y+Math.sin(a)*820); ctx.stroke();
+      ctx.globalAlpha=0.15; ctx.lineWidth=10;
+      ctx.beginPath(); ctx.moveTo(core.x,core.y); ctx.lineTo(core.x+Math.cos(a)*820,core.y+Math.sin(a)*820); ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+    ctx.translate(core.x,core.y);
+    // 外縁グロー
+    ctx.strokeStyle=gC; ctx.lineWidth=1.5;
+    ctx.globalAlpha=0.32; ctx.beginPath(); ctx.arc(0,0,R+11,0,Math.PI*2); ctx.stroke();
+    ctx.globalAlpha=0.14; ctx.beginPath(); ctx.arc(0,0,R+24,0,Math.PI*2); ctx.stroke();
+    ctx.globalAlpha=1;
+    // 六角結晶本体
+    ctx.fillStyle=_phase===1?'#1a0830':_phase===2?'#2a0800':'#200000';
+    ctx.beginPath();
+    for(let i=0;i<6;i++){ const a=beamAng*0.2+i*(Math.PI*2/6); i?ctx.lineTo(Math.cos(a)*R,Math.sin(a)*R):ctx.moveTo(Math.cos(a)*R,Math.sin(a)*R); }
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle=core.hitT>0?'#fff':gC; ctx.lineWidth=2;
+    ctx.beginPath();
+    for(let i=0;i<6;i++){ const a=beamAng*0.2+i*(Math.PI*2/6); i?ctx.lineTo(Math.cos(a)*R,Math.sin(a)*R):ctx.moveTo(Math.cos(a)*R,Math.sin(a)*R); }
+    ctx.closePath(); ctx.stroke();
+    // 内部逆回転三角
+    ctx.strokeStyle=gC; ctx.lineWidth=1.5; ctx.globalAlpha=0.55;
+    ctx.beginPath();
+    for(let i=0;i<3;i++){ const a=-beamAng*0.55+i*(Math.PI*2/3); i?ctx.lineTo(Math.cos(a)*R*0.5,Math.sin(a)*R*0.5):ctx.moveTo(Math.cos(a)*R*0.5,Math.sin(a)*R*0.5); }
+    ctx.closePath(); ctx.stroke(); ctx.globalAlpha=1;
+    // 中心パルス
+    const pulse=0.6+Math.sin(Date.now()*0.007)*0.25;
+    const grad=ctx.createRadialGradient(0,0,0,0,0,R*0.42);
+    const innerC=_phase===1?'#d080ff':_phase===2?'#ff8040':'#ff4040';
+    grad.addColorStop(0,innerC); grad.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.globalAlpha=pulse; ctx.fillStyle=grad; ctx.beginPath(); ctx.arc(0,0,R*0.42,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
+    // HPバー
+    const bw=R*2.4;
+    ctx.fillStyle='rgba(0,0,0,.55)'; ctx.fillRect(-bw/2,-R-18,bw,6);
+    ctx.fillStyle=gC; ctx.fillRect(-bw/2,-R-18,bw*Math.max(0,core.hp/core.maxHp),6);
+    ctx.fillStyle='rgba(255,255,255,.8)'; ctx.font='bold 9px sans-serif'; ctx.textAlign='center';
+    ctx.fillText(`FRACTAL ORIGIN  Phase ${_phase}`,0,-R-27);
+    ctx.restore();
+  }
+  return { parts:[core], partR, init, update, hit, draw,
+    alive:()=>!core.dead,
+    getState:()=>({hp:core.hp,maxHp:core.maxHp,dead:core.dead}) };
+}
+
 //============================ 戦闘へ移行 ============================
 function startCombat(idxList){
   sel=null;
@@ -2399,11 +2855,11 @@ function startCombat(idxList){
   const heroTerrain=(terrain[hero.y]||[])[hero.x]||'plain';
   Combat.start(normalRefs, allyList, bossInfoList, heroTerrain);
 }
-function finishCombat(killedIdx, heroHp, gainScore, heroPower, heroPowProg, allyResults, bossResults){
+function finishCombat(killedIdx, heroHitCount, gainScore, heroPower, heroPowProg, allyResults, bossResults){
   if(simMode){ // シミュレーション：戦略マップ状態を復元するだけ。記録・進行には一切影響しない
     simMode=false;
     enemies=_simBackup.enemies;
-    hero.hp=_simBackup.heroHp; hero.maxHp=_simBackup.heroMaxHp;
+    hero.hitCount=_simBackup.heroHitCount; hero.maxHits=_simBackup.heroMaxHits;
     hero.power=_simBackup.heroPower; hero.powProg=_simBackup.heroPowProg;
     _simBackup=null;
     $('simBadge').style.display='none';
@@ -2429,8 +2885,8 @@ function finishCombat(killedIdx, heroHp, gainScore, heroPower, heroPowProg, ally
     else a.hp=r.hp;
   });
   allies=allies.filter(a=>!a._dead);
-  hero.hp=Math.ceil(Math.max(0,heroHp)); hero.power=heroPower; hero.powProg=heroPowProg; totalScore+=gainScore; clearEngage();
-  const heroLost=hero.hp<=0;
+  hero.hitCount=Math.min(heroHitCount, hero.maxHits); hero.power=heroPower; hero.powProg=heroPowProg; totalScore+=gainScore; clearEngage();
+  const heroLost=hero.hitCount>=hero.maxHits;
   $('combat').style.display='none';
   $('strategy').style.display='flex';
   turnBusy=false; $('btnEnd').disabled=false; // 戦闘終了→戦略マップ帰還でロック解除
@@ -2443,7 +2899,7 @@ function finishCombat(killedIdx, heroHp, gainScore, heroPower, heroPowProg, ally
     if(lives<=0){ heroDead=true; spawnMapBoom(hero.x,hero.y,'#5ad1ff'); return gameOver(false); }
     // 残機あり：母艦/基地/初期位置から再出撃
     const rp=findRespawnPos();
-    hero.x=rp.x; hero.y=rp.y; hero.hp=hero.maxHp; hero.power=1; hero.powProg=0; hero.moved=false;
+    hero.x=rp.x; hero.y=rp.y; hero.hitCount=0; hero.power=1; hero.powProg=0; hero.moved=false;
     heroDead=false;
     toast(`撃墜！残機 ${lives} 機。再出撃します…`, 2800);
     spawnMapBoom(rp.x,rp.y,'#5ad1ff');
@@ -2555,8 +3011,8 @@ function renderSimPanel(el){
   `;
 }
 function startSimulation(type, isBoss){
-  _simBackup={enemies, heroHp:hero.hp, heroMaxHp:hero.maxHp, heroPower:hero.power, heroPowProg:hero.powProg};
-  hero.hp=hero.maxHp; hero.power=1; hero.powProg=0;
+  _simBackup={enemies, heroHitCount:hero.hitCount, heroMaxHits:hero.maxHits, heroPower:hero.power, heroPowProg:hero.powProg};
+  hero.hitCount=0; hero.power=1; hero.powProg=0;
   simMode=true;
   $('intermission').style.display='none';
   $('combat').style.display='flex';
@@ -2566,8 +3022,8 @@ function startSimulation(type, isBoss){
 }
 // シミュレーション：複数ボス同時テスト（配列でbossInfoを渡す）
 function startSimulationMultiBoss(types){
-  _simBackup={enemies, heroHp:hero.hp, heroMaxHp:hero.maxHp, heroPower:hero.power, heroPowProg:hero.powProg};
-  hero.hp=hero.maxHp; hero.power=1; hero.powProg=0;
+  _simBackup={enemies, heroHitCount:hero.hitCount, heroMaxHits:hero.maxHits, heroPower:hero.power, heroPowProg:hero.powProg};
+  hero.hitCount=0; hero.power=1; hero.powProg=0;
   simMode=true;
   $('intermission').style.display='none';
   $('combat').style.display='flex';
@@ -2740,7 +3196,7 @@ function doEnemyPhase(autoTrigger=true){
   },[]);
   if(autoTrigger&&adj.length) return {attackers:adj,dmg:0};
   const dmg=adj.length*6;
-  if(dmg) hero.hp=Math.max(0,hero.hp-dmg);
+  if(dmg){ hero.hitCount=Math.min(hero.maxHits,(hero.hitCount||0)+1); }
   return {attackers:[],dmg};
 }
 // リスポーン位置：生存中の母艦/基地の隣接セル、なければ初期位置周辺
@@ -2986,9 +3442,8 @@ const Combat=(()=>{
     stageDifficulty=getDifficulty(STAGES[currentStage]?.id||1);
     heroBulDmg=1.0+(permaUpgrades.heroDmg||0)*0.2;
     engCount=idxList.length;
-    const permHp=(permaUpgrades.heroHp||0)*25;
-    const permMaxHp=hero.maxHp+permHp;
-    hero2={x:W/2,y:H/2,r:12,hp:Math.min(hero.hp+permHp,permMaxHp),maxHp:permMaxHp,power:hero.power||1};
+    const maxHits=3+(permaUpgrades.heroHp||0);
+    hero2={x:W/2,y:H/2,r:12,hitCount:hero.hitCount||0,maxHits,iframes:0,power:hero.power||1};
     // 各マップ敵のtypeを戦闘スポーンタイプに変換して小隊を生成（難易度で小隊数も増加）
     const squadSize = stageDifficulty>=2.5?5 : stageDifficulty>=1.75?4 : 3;
     foes=idxList.flatMap((ref)=>{
@@ -3103,9 +3558,8 @@ const Combat=(()=>{
   }
   function dropPickup(x,y,type){ pickups.push({x,y,vx:(Math.random()-.5)*40,vy:(Math.random()-.5)*40,life:9,rot:0,type:type||'power'}); }
   function gainHeal(x,y){
-    const before=hero2.hp; hero2.hp=Math.min(hero2.maxHp, hero2.hp+HEAL_AMT);
-    const h=hero2.hp-before;
-    floaters.push({x,y,t:h>0?`+${h} HP`:'HP満タン',life:1.0,c:'#7ad1ff'});
+    if(hero2.hitCount>0){ hero2.hitCount--; floaters.push({x,y,t:'耐久回復！',life:1.0,c:'#7ad1ff'}); }
+    else { floaters.push({x,y,t:'耐久満タン',life:0.8,c:'#7ad1ff'}); }
     gridImpulse(x,y,4,120); SFX.play('heal',0.55);
     if(phase==='result') renderResult();
   }
@@ -3127,9 +3581,14 @@ const Combat=(()=>{
       bul.push({x:hero2.x,y:hero2.y,vx:Math.cos(aa)*560,vy:Math.sin(aa)*560,r:3}); });
   }
   function fireCooldown(){ return Math.max(48, 108-(hero2.power-1)*9-(permaUpgrades.heroFireRate||0)*8); }
-  let _dmgT=0;
-  function hurtHero(d){ hero2.hp=Math.max(0,hero2.hp-d); shake=6; gridImpulse(hero2.x,hero2.y,5,120);
-    const n=Date.now(); if(n-_dmgT>350){ SFX.playOnce('damage',0.42); _dmgT=n; } }
+  function hurtHero(){
+    if(hero2.iframes>0) return;
+    hero2.hitCount++;
+    hero2.iframes=1.2;
+    shake=8; gridImpulse(hero2.x,hero2.y,5,120);
+    SFX.playOnce('damage',0.42);
+    floaters.push({x:hero2.x,y:hero2.y-20,t:'HIT!',life:0.7,c:'#ff5a78'});
+  }
   function nearestFoe(x,y){ let best=null,bd=1e9;
     for(const f of foes){ if(f.dead)continue; const d=Math.hypot(f.x-x,f.y-y); if(d<bd){bd=d;best=f;} }
     bosses.forEach(b=>{ for(const p of b.inst.parts){ if(p.dead)continue; const d=Math.hypot(p.x-x,p.y-y); if(d<bd){bd=d;best=p;} } });
@@ -3170,8 +3629,10 @@ const Combat=(()=>{
   function update(dt,t){
     updateGrid(dt);
     const gp=pollGamepad();
+    // iframes（無敵時間）を毎フレーム減算
+    if(hero2.iframes>0) hero2.iframes=Math.max(0,hero2.iframes-dt);
     // 自機移動（リザルト中も回収のため動ける／撃墜時のみ不可）
-    if(hero2.hp>0){
+    if(hero2.hitCount<hero2.maxHits){
       const sp=215; let mx=0,my=0,analog=false;
       if(keys['a']||keys['arrowleft'])mx--; if(keys['d']||keys['arrowright'])mx++;
       if(keys['w']||keys['arrowup'])my--; if(keys['s']||keys['arrowdown'])my++;
@@ -3207,7 +3668,7 @@ const Combat=(()=>{
       // 溶岩：一定時間ごとに全員ダメージ
       if(combatTerrain==='lava' && lavaTick>0){
         lavaTick-=dt;
-        if(lavaTick<=0){ lavaTick=LAVA_INTERVAL; hurtHero(10); shake=4;
+        if(lavaTick<=0){ lavaTick=LAVA_INTERVAL; hurtHero(); shake=4;
           mates.forEach(m=>{ if(!m.dead) hurtMate(m,8); });
           floaters.push({x:W/2,y:H/2+30,t:'放射線ダメージ！',life:1.2,c:'#ff7030'});
           SFX.play('lava',0.6); }
@@ -3236,7 +3697,7 @@ const Combat=(()=>{
           m.x+=m.vx*dt; m.y+=m.vy*dt; m.travelTime-=dt;
           if(m.travelTime<=0){
             boom(m.tx,m.ty,'#ffaa30'); gridImpulse(m.tx,m.ty,12,150); shake=7;
-            if(Math.hypot(m.tx-hero2.x,m.ty-hero2.y)<m.blastR) hurtHero(22);
+            if(Math.hypot(m.tx-hero2.x,m.ty-hero2.y)<m.blastR) hurtHero();
             mates.forEach(ma=>{ if(!ma.dead&&Math.hypot(m.tx-ma.x,m.ty-ma.y)<m.blastR) hurtMate(ma,17); });
             floaters.push({x:m.tx,y:m.ty,t:'砲弾！',life:0.8,c:'#ffaa30'});
             m.dead=true;
@@ -3304,7 +3765,7 @@ const Combat=(()=>{
             if(f.fuseT<=0 && !f.dead){
               const BLAST=85; // 爆心に近いほど大ダメージ（中心24／外周5の線形減衰）
               const hd=Math.hypot(f.x-hero2.x,f.y-hero2.y);
-              if(hd<BLAST) hurtHero(Math.round(5+19*(1-hd/BLAST)));
+              if(hd<BLAST) hurtHero();
               mates.forEach(m=>{ if(m.dead)return; const md=Math.hypot(f.x-m.x,f.y-m.y);
                 if(md<BLAST) hurtMate(m,Math.round(4+16*(1-md/BLAST))); });
               SFX.play('lava',0.5);
@@ -3339,7 +3800,7 @@ const Combat=(()=>{
         resolveObstacleCollision(f,fox,foy);
         f.x=Math.max(-30,Math.min(W+30,f.x)); f.y=Math.max(-30,Math.min(H+30,f.y));
         if(f.type!=='bomber' && Math.hypot(f.x-hero2.x,f.y-hero2.y)<f.r+hero2.r && f.hitT<=0){
-          hurtHero(f.type==='rusher'&&f.st==='dash'?12:7); f.hitT=.6;
+          hurtHero(); f.hitT=.6;
         }
       });
       // 友軍AI（濃い青）：tierで機動・連射が変化。最弱はほぼ動かず2秒に1発。弾は bul=FFなし
@@ -3366,7 +3827,7 @@ const Combat=(()=>{
       });
       // ビーム：ライフ更新＋ヒット判定
       beams.forEach(b=>{ b.life-=dt; const bw=b.w||1;
-        if(lineCircleHit(b.x1,b.y1,b.x2,b.y2,hero2.x,hero2.y,hero2.r+7*bw)) hurtHero(16*dt);
+        if(lineCircleHit(b.x1,b.y1,b.x2,b.y2,hero2.x,hero2.y,hero2.r+7*bw)) hurtHero();
         mates.forEach(m=>{ if(!m.dead&&lineCircleHit(b.x1,b.y1,b.x2,b.y2,m.x,m.y,m.r+5*bw)) hurtMate(m,12*dt); });
       });
       beams=beams.filter(b=>b.life>0);
@@ -3376,19 +3837,19 @@ const Combat=(()=>{
           addBeam:eb=>beams.push(eb), onBeamFire:()=>SFX.play('beam',0.6),
           onBeamCharge:()=>SFX.play('beamCharge',0.35),
           nova:(nx,ny,r,dmg)=>{ // ノヴァ範囲攻撃：自機・友軍に被害、視覚/音のフィードバック
-            if(Math.hypot(nx-hero2.x,ny-hero2.y)<r) hurtHero(dmg);
+            if(Math.hypot(nx-hero2.x,ny-hero2.y)<r) hurtHero();
             mates.forEach(m=>{ if(!m.dead && Math.hypot(nx-m.x,ny-m.y)<r) hurtMate(m,Math.round(dmg*0.8)); });
             boom(nx,ny,'#ff6a30'); gridImpulse(nx,ny,14,200); shake=10; SFX.play('coreKill',0.45);
           },
           lineDamage:(x1,y1,x2,y2,dps)=>{ // 持続する線分（回転レーザー等）：触れている間ずっと dps/秒 の被害
-            if(lineCircleHit(x1,y1,x2,y2,hero2.x,hero2.y,hero2.r+7)) hurtHero(dps*dt);
+            if(lineCircleHit(x1,y1,x2,y2,hero2.x,hero2.y,hero2.r+7)) hurtHero();
             mates.forEach(m=>{ if(!m.dead && lineCircleHit(x1,y1,x2,y2,m.x,m.y,m.r+5)) hurtMate(m,dps*0.75*dt); });
           },
           spawnMinion:(type,sx,sy)=>{ // 拠点型ボスの発進口から雑魚敵を生成（戦略マップとは無関係、撃破で確実にパワーアップを落とす）
             const mf=spawnFoe(type,null,sx,sy); mf.fromBoss=true; foes.push(mf);
           }});
         b.inst.parts.forEach(p=>{ if(p.dead)return; const pr=b.inst.partR(p);
-          if(Math.hypot(p.x-hero2.x,p.y-hero2.y)<pr+hero2.r && p.hitT<=0){ hurtHero(8); p.hitT=.5; }
+          if(Math.hypot(p.x-hero2.x,p.y-hero2.y)<pr+hero2.r && p.hitT<=0){ hurtHero(); p.hitT=.5; }
           mates.forEach(m=>{ if(!m.dead && Math.hypot(p.x-m.x,p.y-m.y)<pr+m.r && m.hitT<=0){ hurtMate(m,6); } });
         });
       });
@@ -3408,7 +3869,7 @@ const Combat=(()=>{
       });
       ebul=ebul.filter(b=>{
         if(obstacles.some(o=>Math.abs(b.x-o.x)<o.w/2&&Math.abs(b.y-o.y)<o.h/2)) return false;
-        if(Math.hypot(b.x-hero2.x,b.y-hero2.y)<b.r+hero2.r){ hurtHero(b.dmg||5); return false; }
+        if(Math.hypot(b.x-hero2.x,b.y-hero2.y)<b.r+hero2.r){ hurtHero(); return false; }
         for(const m of mates){ if(!m.dead && Math.hypot(b.x-m.x,b.y-m.y)<b.r+m.r){ hurtMate(m,b.dmg||5); return false; } }
         return b.x>-10&&b.x<W+10&&b.y>-10&&b.y<H+10;
       });
@@ -3451,7 +3912,7 @@ const Combat=(()=>{
     // 終了条件 → リザルトへ（猶予あり：ここでは止めない）
     if(phase==='play'){
       const alive=foes.some(f=>!f.dead) || bosses.some(b=>b.inst.alive());
-      if(timeLeft<=0 || hero2.hp<=0 || !alive){ enterResult(); }
+      if(timeLeft<=0 || hero2.hitCount>=hero2.maxHits || !alive){ enterResult(); }
     } else if(phase==='result'){
       resultT-=dt;
       $('crCount').textContent=`自動で戦略マップへ戻ります … ${Math.ceil(Math.max(0,resultT))}`;
@@ -3463,7 +3924,7 @@ const Combat=(()=>{
     phase='result'; ebul=[]; resultT=RESULT_GRACE;  // 残弾クリア＋5秒の猶予開始
     resSwept = (killOrig===engCount);
     if(resSwept){ score+=50*engCount*engCount; }
-    const win=hero2.hp>0;
+    const win=hero2.hitCount<hero2.maxHits;
     SFX.bgmStop();
     const tt=$('crTitle');
     tt.textContent = !win?'撃墜された…':(resSwept?'敵 殲滅！':'時間切れ・撤退');
@@ -3488,7 +3949,7 @@ const Combat=(()=>{
     const killedRefs=allSquadRefs.filter(ref=>foes.filter(f=>f.ref===ref).every(f=>f.dead));
     const allyResults=mates.map(m=>({ref:m.ref, hp:Math.ceil(Math.max(0,m.hp)), dead:m.dead}));
     const bossResults = bosses.map(b=>({ref:b.ref, defeated:!b.inst.alive(), segState:b.inst.getState()}));
-    finishCombat(killedRefs, hero2.hp, score, hero2.power, powProg, allyResults, bossResults);
+    finishCombat(killedRefs, hero2.hitCount, score, hero2.power, powProg, allyResults, bossResults);
   }
 
   function lineCircleHit(x1,y1,x2,y2,cx,cy,r){
@@ -3502,11 +3963,12 @@ const Combat=(()=>{
     parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.45+Math.random()*.35,c:c||'#ff8aa0'});} }
 
   function updateHud(){
-    const hpR=hero2.hp/hero2.maxHp;
-    $('cHp').style.width=(hpR*100)+'%';
-    $('cHp').style.background=hpR<.3?'#ff5a78':'#6cf0a0';
-    $('cHpNum').textContent=Math.ceil(hero2.hp); $('cHpMax').textContent=hero2.maxHp;
-    $('cHpNum').style.color=hpR<.3?'#ff5a78':'#dfe8f7';
+    const rem=hero2.maxHits-(hero2.hitCount||0);
+    $('cHpPips').innerHTML=
+      `<span style="color:#6cf0a0">${'●'.repeat(Math.max(0,rem))}</span>`+
+      `<span style="color:#333;opacity:.5">${'●'.repeat(Math.max(0,hero2.maxHits-rem))}</span>`;
+    // 点滅：残り1発
+    $('cHpPips').style.animation=rem<=1?'gpCursorPulse .4s ease-in-out infinite':'';
     const tl=Math.max(0,timeLeft);
     $('cTime').style.width=(tl/timeLimit*100)+'%';
     const tn=$('cTimeNum'); tn.textContent=Math.ceil(tl);
@@ -3730,8 +4192,8 @@ const Combat=(()=>{
       ctx.fillStyle='#dfe8ff'; ctx.font='bold 9px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
       ctx.fillText(m.tier,m.x,m.y); ctx.textBaseline='alphabetic';
     });
-    // 自機 XGF-01《フラクタル》
-    if(hero2.hp>0){
+    // 自機 XGF-01《フラクタル》（無敵時間中は点滅）
+    if(hero2.hitCount<hero2.maxHits && (hero2.iframes<=0 || Math.floor(hero2.iframes*10)%2===0)){
       const ang=gpAimAngle!=null?gpAimAngle:Math.atan2(mouse.y-hero2.y,mouse.x-hero2.x);
       drawXGF01(hero2.x,hero2.y,ang,hero2.r*1.15);
     }
