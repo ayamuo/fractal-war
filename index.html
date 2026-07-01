@@ -2980,9 +2980,9 @@ function selectIntermPanel(panel){
 }
 // ===== シミュレーションルーム（敵ユニットとの戦闘テスト。資金・進行に影響しない） =====
 const SIM_DEV_UNLOCK_ALL=true; // 開発中は全種類開放。本番ではfalseに
-const SIM_UNLOCK_STAGE={fighter:1, heavy:1, raider:2, sniper:2, gunner:4, homer:5, bomber:6, shielder:21, support:21, worm:3, protocore:8, splitcore:15, shieldcore:21, beamcross:21, basecore:21};
+const SIM_UNLOCK_STAGE={fighter:1, heavy:1, raider:2, sniper:2, gunner:4, homer:5, bomber:6, shielder:21, support:21, worm:3, protocore:8, splitcore:15, shieldcore:21, beamcross:21, basecore:21, origcore:50};
 const SIM_TYPE_LIST=['fighter','heavy','raider','sniper','gunner','homer','bomber','shielder','support'];
-const SIM_BOSS_LIST=['worm','splitcore','protocore','shieldcore','beamcross','basecore'];
+const SIM_BOSS_LIST=['worm','splitcore','protocore','shieldcore','beamcross','basecore','origcore'];
 let simMode=false, _simBackup=null;
 function renderSimPanel(el){
   const row=(type,isBoss)=>{
@@ -3007,6 +3007,12 @@ function renderSimPanel(el){
         <div class="upg-note">負荷・難易度の限界テスト用</div>
       </div>
       <button class="upg-btn" onclick="startSimulationMultiBoss(['worm','splitcore','protocore'])">出撃テスト</button>
+    </div>
+    <div class="upg-row">
+      <div class="upg-name">❖❖❖ 最終ガントレット（シールドコア＋回転ビーム十字＋フラクタル原初体）
+        <div class="upg-note">全ボス最終難易度テスト</div>
+      </div>
+      <button class="upg-btn" onclick="startSimulationMultiBoss(['shieldcore','beamcross','origcore'])">出撃テスト</button>
     </div>
   `;
 }
@@ -4129,7 +4135,8 @@ const Combat=(()=>{
           ctx.setLineDash([]); ctx.globalAlpha=1; } }
       else if(f.type==='shielder') drawShieldUnit(f.x,f.y,f.r,f.shieldAng||0,col,glow); // 六角＋自機方向の盾
       else if(f.type==='support')  drawCrossUnit(f.x,f.y,f.r,rot,col,glow);             // 十字＝後方支援
-      else { ctx.fillStyle=col; ctx.fillRect(f.x-f.r,f.y-f.r,f.r*2,f.r*2); }     // mini=小四角
+      else if(f.type==='mini')     poly(f.x,f.y,f.r,6,rot,col,false,glow);             // 分裂子機＝小六角（本体と同形）
+      else { ctx.fillStyle=col; ctx.fillRect(f.x-f.r,f.y-f.r,f.r*2,f.r*2); }
     });
     // 固定砲台（拠点地形）
     if(turrets.length){
